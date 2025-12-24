@@ -1,0 +1,41 @@
+[
+    {
+        "id": 1,
+        "kategori": "Eğitim",
+        "alt_kategori": "Lisans",
+        "icerik": "Yavuz Selim Şahin, Sakarya Uygulamalı Bilimler Üniversitesi Bilgisayar Mühendisliği bölümünden mezun olmuştur."
+    },
+    {
+        "id": 2,
+        "kategori": "Kariyer",
+        "alt_kategori": "Mevcut Rol",
+        "kurum": "VakıfBank",
+        "icerik": "VakıfBank bünyesinde Yazılım Mühendisi olarak çalışmaktadır."
+    },
+    {
+        "id": 3,
+        "kategori": "Kişisel Bilgiler",
+        "detay": "Doğum",
+        "icerik": "2001 yılında Gebze'de doğmuştur."
+    },
+    {
+        "id": 4,
+        "kategori": "Kişisel Bilgiler",
+        "detay": "Konum",
+        "icerik": "Aslen Düzceli olup, şu anda Gebze'de yaşamaktadır."
+    },
+    {
+        "id": 5,
+        "kategori": "Eğitim",
+        "alt_kategori": "Lise",
+        "kurum": "Düzce Arsal Anadolu Lisesi",
+        "icerik": "Lise eğitimine Düzce Arsal Anadolu Lisesi'nde başlamıştır."
+    },
+    {
+        "id": 6,
+        "kategori": "Eğitim",
+        "alt_kategori": "Lise",
+        "kurum": "Gebze Anibal Anadolu Lisesi",
+        "icerik": "Lise öğrenimini Gebze Anibal Anadolu Lisesi'nde tamamlamıştır."
+    }
+]

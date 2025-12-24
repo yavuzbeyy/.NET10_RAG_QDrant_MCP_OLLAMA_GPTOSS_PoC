@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RAG & LLM Control Center</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a33;
+      --text: #e7ecff;
+      --muted: #aeb7da;
+      --accent: #6ea8ff;
+      --danger: #ff6b6b;
+      --success: #63e6be;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at 15% 50%, #1a2b6b 0%, transparent 25%),
+                  radial-gradient(circle at 85% 30%, #2a145c 0%, transparent 25%),
+                  var(--bg);
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      height: 100vh;
+    }
+
+    .card {
+      background: rgba(18, 26, 51, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .title { font-weight: 700; font-size: 15px; letter-spacing: 0.5px; }
+    .subtitle { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .sidebar-content {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label { font-size: 11px; color: var(--accent); font-weight: 600; display:block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.3);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .btnbar { display:flex; gap: 10px; margin-top: 5px; }
+    button {
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+    button.primary { background: var(--accent); color: #0b1020; border:none; }
+    button.danger { background: rgba(255,107,107,0.15); color: var(--danger); border-color: rgba(255,107,107,0.3); }
+
+    .codebox {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 8px;
+      background: #050810;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--success);
+      height: 120px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .chat-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+
+    .msg {
+      max-width: 85%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      animation: fadeIn 0.3s ease;
+    }
+    .msg.user { align-self: flex-end; background: linear-gradient(135deg, #3a6eb5, #6ea8ff); color: #fff; border-bottom-right-radius: 4px; }
+    .msg.assistant { align-self: flex-start; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+
+    .meta { margin-top: 8px; display: flex; gap: 8px; font-size: 10px; opacity: 0.7; }
+    .badge { padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); }
+
+    .composer { padding: 20px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.2); display: flex; gap: 12px; }
+    .composer textarea { resize: none; height: 50px; border-radius: 12px; }
+    .send-btn { height: 50px; width: 50px; border-radius: 12px; background: var(--accent); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+    .status-indicator { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+    .dot.ok { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .dot.busy { background: #ffd700; animation: pulse 1s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    .dimmed { opacity: 0.3; pointer-events: none; filter: grayscale(1); }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="card sidebar">
+      <header>
+        <div>
+          <div class="title">Sistem Ayarları</div>
+          <div class="subtitle">.NET 10.0 Bridge Modu</div>
+        </div>
+      </header>
+
+      <div class="sidebar-content">
+        <div>
+          <label>Çalışma Modu</label>
+          <select id="workMode">
+            <option value="rag">📚 RAG Destekli (Dokümanlar)</option>
+            <option value="normal">🧠 Normal LLM (Bridge Üzerinden)</option>
+          </select>
+        </div>
+
+        <div>
+          <label>.NET API URL</label>
+          <input id="ragBaseUrl" type="url" value="https://localhost:7058" />
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border); width:100%;">
+
+        <div>
+            <label>LLM Model Adı</label>
+            <input id="llmModel" type="text" value="gpt-oss:20b" />
+        </div>
+
+        <div id="ragSpecificFields">
+            <label>RAG TopK / Embedding</label>
+            <div style="display: flex; gap: 5px;">
+                <input id="topK" type="number" value="5" style="width: 60px;"/>
+                <input id="embModel" type="text" value="nomic-embed-text" />
+            </div>
+        </div>
+
+        <div class="btnbar">
+          <button class="primary" id="btnTest" style="flex:1">📡 Bağlantıyı Test Et</button>
+          <button class="danger" id="btnClear">🗑️ Temizle</button>
+        </div>
+
+        <div class="codebox" id="debugLog">Arayüz hazır. Test bekleniyor...</div>
+      </div>
+    </aside>
+
+    <main class="card chat-area">
+      <header>
+        <div>
+          <div id="chatHeaderTitle" class="title">RAG Asistanı</div>
+          <div id="chatHeaderSub" class="subtitle">Bridge modunda çalışıyor</div>
+        </div>
+        <div class="status-indicator">
+            <span id="statusText">Hazır</span>
+            <span id="statusDot" class="dot ok"></span>
+        </div>
+      </header>
+
+      <section id="messages" class="messages"></section>
+
+      <section class="composer">
+        <textarea id="userInput" placeholder="Mesajınızı yazın..."></textarea>
+        <button id="sendBtn" class="send-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+        </button>
+      </section>
+    </main>
+  </div>
+
+<script>
+  const el = (id) => document.getElementById(id);
+  const ui = {
+    mode: el('workMode'),
+    baseUrl: el('ragBaseUrl'),
+    llmModel: el('llmModel'),
+    topK: el('topK'),
+    embModel: el('embModel'),
+    ragFields: el('ragSpecificFields'),
+    messages: el('messages'),
+    input: el('userInput'),
+    sendBtn: el('sendBtn'),
+    debug: el('debugLog'),
+    statusDot: el('statusDot'),
+    statusText: el('statusText'),
+    title: el('chatHeaderTitle'),
+    subtitle: el('chatHeaderSub')
+  };
+
+  ui.mode.addEventListener('change', () => {
+    const isRag = ui.mode.value === 'rag';
+    ui.ragFields.classList.toggle('dimmed', !isRag);
+    ui.title.textContent = isRag ? "RAG Asistanı" : "Normal LLM (Bridge)";
+    ui.subtitle.textContent = isRag ? "Dokümanlarla konuşun" : ".NET üzerinden Ollama";
+  });
+
+  function log(msg, type = 'info') {
+    const time = new Date().toLocaleTimeString();
+    ui.debug.textContent += `[${time}] ${msg}\n`;
+    ui.debug.scrollTop = ui.debug.scrollHeight;
+  }
+
+  function appendMessage(role, text, meta = null) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `msg ${role}`;
+    msgDiv.innerHTML = `<div>${text}</div>`;
+    if(meta) {
+        msgDiv.innerHTML += `<div class="meta">
+            <span class="badge">🤖 ${meta.model}</span>
+            <span class="badge">⏱️ ${meta.time}ms</span>
+            ${meta.sources ? `<span class="badge" style="color:#6ea8ff">📚 ${meta.sources} Kaynak</span>` : ''}
+        </div>`;
+    }
+    ui.messages.appendChild(msgDiv);
+    ui.messages.scrollTop = ui.messages.scrollHeight;
+  }
+
+  async function testConnections() {
+    log("Bağlantı kontrol ediliyor...");
+    ui.statusDot.className = 'dot busy';
+    try {
+        const resp = await fetch(`${ui.baseUrl.value}/mcp/health`);
+        if(resp.ok) {
+            log("✅ .NET API Erişilebilir", 'success');
+            ui.statusDot.className = 'dot ok';
+        }
+    } catch (e) {
+        log("❌ .NET API Bağlantı Hatası!", 'error');
+        ui.statusDot.className = 'dot error';
+    }
+  }
+
+  async function sendMessage() {
+    const text = ui.input.value.trim();
+    if (!text) return;
+
+    appendMessage('user', text);
+    ui.input.value = '';
+    ui.sendBtn.disabled = true;
+    ui.statusDot.className = 'dot busy';
+    
+    const startTime = performance.now();
+    const mode = ui.mode.value;
+    
+    const endpoint = mode === 'rag' ? '/api/chat/ask' : '/api/chat/direct';
+    const url = ui.baseUrl.value + endpoint;
+
+    try {
+        const payload = mode === 'rag' ? {
+            question: text,
+            topK: parseInt(ui.topK.value),
+            llmModel: ui.llmModel.value,
+            embeddingModel: ui.embModel.value,
+            maxQuestion: 100 // HATA BURADAYDI: Backend bunu Required bekliyor
+        } : {
+            question: text,
+            model: ui.llmModel.value
+        };
+
+        log(`İstek: ${endpoint}`);
+        
+        const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        if (!resp.ok) {
+            // Detaylı hata mesajını logla (400 hatasının nedenini görebilmek için)
+            const errorData = await resp.json();
+            console.log("Sunucu Hatası Detayı:", errorData);
+            throw new Error(`Sunucu Hatası: ${resp.status}`);
+        }
+        
+        const data = await resp.json();
+        const latency = Math.round(performance.now() - startTime);
+
+        // ÖNEMLİ: C# varsayılan olarak property'leri PascalCase (Büyük harf) döner.
+        // data.Answer ve data.Sources şeklinde deniyoruz.
+        const finalAnswer = data.Answer || data.answer || "Yanıt alınamadı.";
+        const sourcesCount = data.Sources ? data.Sources.length : (data.sources ? data.sources.length : null);
+
+        appendMessage('assistant', finalAnswer, {
+            model: ui.llmModel.value,
+            time: latency,
+            sources: sourcesCount
+        });
+
+    } catch (err) {
+        log("HATA: " + err.message, 'error');
+        appendMessage('assistant', "⚠️ Hata: " + err.message);
+    } finally {
+        ui.sendBtn.disabled = false;
+        ui.statusDot.className = 'dot ok';
+    }
+}
+
+  el('btnTest').addEventListener('click', testConnections);
+  el('btnClear').addEventListener('click', () => ui.messages.innerHTML = '');
+  ui.sendBtn.addEventListener('click', sendMessage);
+  ui.input.addEventListener('keydown', (e) => { if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+</script>
+</body>
+</html>

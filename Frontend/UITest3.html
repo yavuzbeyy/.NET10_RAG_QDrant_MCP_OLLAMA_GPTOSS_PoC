@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RAG & LLM Control Center</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a33;
+      --text: #e7ecff;
+      --muted: #aeb7da;
+      --accent: #6ea8ff;
+      --danger: #ff6b6b;
+      --success: #63e6be;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at 15% 50%, #1a2b6b 0%, transparent 25%),
+                  radial-gradient(circle at 85% 30%, #2a145c 0%, transparent 25%),
+                  var(--bg);
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden; /* App-like feel */
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      height: 100vh;
+    }
+
+    /* CARD STYLES */
+    .card {
+      background: rgba(18, 26, 51, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+    header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .title { font-weight: 700; font-size: 15px; letter-spacing: 0.5px; }
+    .subtitle { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* SIDEBAR CONTENT */
+    .sidebar-content {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label { font-size: 11px; color: var(--accent); font-weight: 600; display:block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.3);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: rgba(0,0,0,0.5); }
+
+    /* Custom Dropdown Styling */
+    select {
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%236ea8ff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 10px;
+      appearance: none;
+      font-weight: bold;
+    }
+    .mode-active { border-color: var(--accent); background-color: rgba(110,168,255,0.05); }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    
+    /* BUTTONS */
+    .btnbar { display:flex; gap: 10px; margin-top: 5px; }
+    button {
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+    button.primary { background: var(--accent); color: #0b1020; border:none; }
+    button.primary:hover { filter: brightness(1.1); }
+    button.secondary { background: rgba(255,255,255,0.05); color: var(--text); }
+    button.secondary:hover { background: rgba(255,255,255,0.1); }
+    button.danger { background: rgba(255,107,107,0.15); color: var(--danger); border-color: rgba(255,107,107,0.3); }
+    button.danger:hover { background: rgba(255,107,107,0.25); }
+
+    /* DEBUG BOX */
+    .codebox {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 8px;
+      background: #050810;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--success);
+      height: 120px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    /* CHAT AREA */
+    .chat-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #3a6eb5, #6ea8ff);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 15px rgba(58, 110, 181, 0.3);
+    }
+    
+    .msg.assistant {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .meta {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      font-size: 10px;
+      opacity: 0.7;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* COMPOSER */
+    .composer {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .composer textarea {
+      resize: none;
+      height: 50px;
+      min-height: 50px;
+      max-height: 120px;
+      border-radius: 12px;
+    }
+    .send-btn {
+      height: 50px;
+      width: 50px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .send-btn:active { transform: scale(0.95); }
+    .send-btn svg { width: 20px; height: 20px; fill: #0b1020; }
+    .send-btn:disabled { background: var(--muted); cursor: not-allowed; }
+
+    /* STATUS DOT */
+    .status-indicator { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #555; transition: 0.3s; }
+    .dot.ok { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .dot.error { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+    .dot.busy { background: #ffd700; box-shadow: 0 0 8px #ffd700; animation: pulse 1s infinite; }
+    
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+    /* UTILS */
+    .dimmed { opacity: 0.3; pointer-events: none; filter: grayscale(1); }
+    .transition-wrap { transition: all 0.3s ease; }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; overflow-y: auto; height: auto; }
+      .card { height: 600px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    
+    <aside class="card sidebar">
+      <header>
+        <div>
+          <div class="title">Sistem Ayarları</div>
+          <div class="subtitle">.NET 8.0 & Ollama Bridge</div>
+        </div>
+      </header>
+
+      <div class="sidebar-content">
+        <div>
+          <label>Çalışma Modu</label>
+          <select id="workMode" class="mode-active">
+            <option value="rag">📚 RAG Destekli (Dokümanlar)</option>
+            <option value="normal">🧠 Normal LLM (Genel Kültür)</option>
+          </select>
+        </div>
+
+        <div>
+          <label>RAG Server URL (.NET)</label>
+          <input id="ragBaseUrl" type="url" value="https://localhost:7058" placeholder="https://localhost:7058" />
+        </div>
+        
+        <div>
+          <label>Ollama URL (Direct)</label>
+          <input id="ollamaBaseUrl" type="url" value="http://localhost:11434" placeholder="http://localhost:11434" />
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border); width:100%;">
+
+        <div>
+            <label>LLM Model Adı</label>
+            <input id="llmModel" type="text" value="gpt-oss:20b" placeholder="örn: llama3" />
+        </div>
+
+        <div id="ragSpecificFields" class="transition-wrap">
+            <div class="row">
+                <div>
+                    <label>RAG Endpoint</label>
+                    <input id="ragEndpoint" type="text" value="/api/chat/ask" />
+                </div>
+                <div>
+                    <label>TopK</label>
+                    <input id="topK" type="number" value="5" min="1" max="20" />
+                </div>
+            </div>
+            <div style="margin-top: 10px;">
+                <label>Embedding Model</label>
+                <input id="embModel" type="text" value="nomic-embed-text" />
+            </div>
+        </div>
+
+        <div class="btnbar">
+          <button class="secondary" id="btnTest" style="flex:1">📡 Bağlantıyı Test Et</button>
+          <button class="danger" id="btnClear">🗑️ Temizle</button>
+        </div>
+
+        <div class="codebox" id="debugLog">Sistem başlatıldı.
+Bağlantı testi bekleniyor...</div>
+      </div>
+    </aside>
+
+    <main class="card chat-area">
+      <header>
+        <div>
+          <div id="chatHeaderTitle" class="title">RAG Asistanı</div>
+          <div id="chatHeaderSub" class="subtitle">Dokümanlarınızla konuşun</div>
+        </div>
+        <div class="status-indicator">
+            <span id="statusText">Hazır</span>
+            <span id="statusDot" class="dot ok"></span>
+        </div>
+      </header>
+
+      <section id="messages" class="messages">
+        </section>
+
+      <section class="composer">
+        <textarea id="userInput" placeholder="Sorunuzu buraya yazın..." oninput="this.style.height='';this.style.height=this.scrollHeight+'px'"></textarea>
+        <button id="sendBtn" class="send-btn">
+          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+        </button>
+      </section>
+    </main>
+
+  </div>
+
+<script>
+  // --- YAPILANDIRMA VE ELEMENTLER ---
+  const el = (id) => document.getElementById(id);
+  
+  const ui = {
+    mode: el('workMode'),
+    ragUrl: el('ragBaseUrl'),
+    ollamaUrl: el('ollamaBaseUrl'),
+    ragEndpoint: el('ragEndpoint'),
+    topK: el('topK'),
+    llmModel: el('llmModel'),
+    embModel: el('embModel'),
+    ragFields: el('ragSpecificFields'),
+    messages: el('messages'),
+    input: el('userInput'),
+    sendBtn: el('sendBtn'),
+    debug: el('debugLog'),
+    statusDot: el('statusDot'),
+    statusText: el('statusText'),
+    title: el('chatHeaderTitle'),
+    subtitle: el('chatHeaderSub')
+  };
+
+  // --- MOD DEĞİŞTİRME MANTIĞI ---
+  ui.mode.addEventListener('change', () => {
+    const isRag = ui.mode.value === 'rag';
+    
+    if (isRag) {
+        ui.ragFields.classList.remove('dimmed');
+        ui.title.textContent = "RAG Asistanı";
+        ui.subtitle.textContent = "Dokümanlarınızla konuşun (.NET)";
+        log("Mod değişti: RAG (Doküman Tabanlı)");
+    } else {
+        ui.ragFields.classList.add('dimmed');
+        ui.title.textContent = "Normal LLM Sohbet";
+        ui.subtitle.textContent = "Genel model bilgisi (Ollama Direct)";
+        log("Mod değişti: Normal LLM");
+    }
+  });
+
+  // --- LOG YARDIMCISI ---
+  function log(msg, isError = false) {
+    const time = new Date().toLocaleTimeString();
+    ui.debug.textContent += `[${time}] ${msg}\n`;
+    ui.debug.scrollTop = ui.debug.scrollHeight;
+    if(isError) console.error(msg);
+  }
+
+  // --- UI DURUM GÜNCELLEME ---
+  function setStatus(state, text) {
+    ui.statusDot.className = 'dot'; // reset
+    ui.statusText.textContent = text;
+    
+    if (state === 'busy') ui.statusDot.classList.add('busy');
+    else if (state === 'error') ui.statusDot.classList.add('error');
+    else ui.statusDot.classList.add('ok');
+  }
+
+  // --- MESAJ EKLEME ---
+  function appendMessage(role, text, metaData = null) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `msg ${role}`;
+    
+    // Mesaj içeriği
+    const contentDiv = document.createElement('div');
+    contentDiv.textContent = text;
+    msgDiv.appendChild(contentDiv);
+
+    // Meta veri (Sadece asistan için)
+    if (metaData) {
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'meta';
+        
+        // Model bilgisi
+        metaDiv.innerHTML += `<span class="badge">🤖 ${metaData.model}</span>`;
+        // Süre
+        metaDiv.innerHTML += `<span class="badge">⏱️ ${metaData.latency}ms</span>`;
+        
+        // Kaynak sayısı (Sadece RAG ise)
+        if (metaData.sources !== undefined) {
+            metaDiv.innerHTML += `<span class="badge" style="color:#6ea8ff">📚 ${metaData.sources} Kaynak</span>`;
+        } else {
+            metaDiv.innerHTML += `<span class="badge">🌐 Genel Bilgi</span>`;
+        }
+
+        msgDiv.appendChild(metaDiv);
+    }
+
+    ui.messages.appendChild(msgDiv);
+    ui.messages.scrollTop = ui.messages.scrollHeight;
+  }
+
+  // --- BAĞLANTI TESTİ (ÖNEMLİ KISIM) ---
+  async function testConnections() {
+    log("--- SİSTEM TESTİ BAŞLATILIYOR ---");
+    setStatus('busy', 'Test ediliyor...');
+    
+    let ragOk = false;
+    let ollamaOk = false;
+
+    // 1. .NET RAG Server Testi
+    try {
+        const url = `${ui.ragUrl.value}/mcp/health`; // Senin özel health check endpointin
+        log(`Deniyor: ${url}`);
+        const resp = await fetch(url);
+        if(resp.ok) {
+            const data = await resp.json();
+            log(`✅ .NET RAG: BAŞARILI (${data.status})`);
+            ragOk = true;
+        } else {
+            log(`❌ .NET RAG: HATA KODU ${resp.status}`, true);
+        }
+    } catch (e) {
+        log(`❌ .NET RAG: BAĞLANAMADI. (SSL veya Sunucu Kapalı?)`, true);
+    }
+
+    // 2. Ollama Direct Testi
+    try {
+        const url = `${ui.ollamaUrl.value}/api/tags`; // Ollama'nın hazır olup olmadığını kontrol eder
+        log(`Deniyor: ${url}`);
+        const resp = await fetch(url);
+        if(resp.ok) {
+            log(`✅ OLLAMA: BAŞARILI (API Erişilebilir)`);
+            ollamaOk = true;
+        } else {
+            log(`❌ OLLAMA: HATA KODU ${resp.status}`, true);
+        }
+    } catch (e) {
+        log(`❌ OLLAMA: BAĞLANAMADI. (CORS hatası olabilir)`, true);
+        log(`İPUCU: 'OLLAMA_ORIGINS="*"' ayarını kontrol et.`, true);
+    }
+
+    if (ragOk && ollamaOk) {
+        setStatus('ok', 'Tüm Sistemler Aktif');
+        log("--- SONUÇ: SİSTEM TAMAMEN HAZIR ---");
+    } else if (ragOk || ollamaOk) {
+        setStatus('ok', 'Kısmi Bağlantı');
+        log("--- SONUÇ: BAZI SERVİSLER EKSİK ---");
+    } else {
+        setStatus('error', 'Bağlantı Yok');
+        log("--- SONUÇ: KRİTİK HATA ---");
+    }
+  }
+
+  // --- MESAJ GÖNDERME ---
+  async function sendMessage() {
+    const text = ui.input.value.trim();
+    if (!text) return;
+
+    // UI Hazırlığı
+    appendMessage('user', text);
+    ui.input.value = '';
+    ui.input.style.height = '50px'; // Reset height
+    ui.sendBtn.disabled = true;
+    setStatus('busy', 'Yanıt bekleniyor...');
+    
+    const mode = ui.mode.value;
+    const startTime = performance.now();
+
+    try {
+        let answerText = "";
+        let sourcesCount = undefined;
+
+        if (mode === 'rag') {
+            // --- RAG AKIŞI (.NET) ---
+            const endpoint = ui.ragUrl.value + ui.ragEndpoint.value;
+            log(`RAG İsteği: ${endpoint}`);
+            
+            const payload = {
+                question: text,
+                topK: parseInt(ui.topK.value),
+                llmModel: ui.llmModel.value,
+                embeddingModel: ui.embModel.value
+            };
+
+            const resp = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!resp.ok) throw new Error(`RAG API Hatası: ${resp.status}`);
+            const data = await resp.json();
+            
+            answerText = data.answer; // Senin API yapına göre "answer"
+            sourcesCount = data.sources ? data.sources.length : 0;
+            log(`RAG Yanıtı geldi. Kaynaklar: ${sourcesCount}`);
+        
+        } else {
+            // --- NORMAL LLM AKIŞI (OLLAMA) ---
+            const endpoint = `${ui.ollamaUrl.value}/api/generate`;
+            log(`LLM İsteği: ${endpoint}`);
+
+            const payload = {
+                model: ui.llmModel.value,
+                prompt: text,
+                stream: false // Basitlik için stream kapalı
+            };
+
+            const resp = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!resp.ok) throw new Error(`Ollama API Hatası: ${resp.status}`);
+            const data = await resp.json();
+            
+            answerText = data.response; // Ollama yapısına göre "response"
+        }
+
+        // Yanıtı Ekrana Bas
+        const latency = Math.round(performance.now() - startTime);
+        appendMessage('assistant', answerText, {
+            model: ui.llmModel.value,
+            latency: latency,
+            sources: sourcesCount
+        });
+        setStatus('ok', 'Hazır');
+
+    } catch (err) {
+        log(`HATA: ${err.message}`, true);
+        appendMessage('assistant', `⚠️ Bir hata oluştu: ${err.message}`);
+        setStatus('error', 'Hata');
+    } finally {
+        ui.sendBtn.disabled = false;
+        ui.input.focus();
+    }
+  }
+
+  // --- EVENT LISTENERS ---
+  el('btnTest').addEventListener('click', testConnections);
+  el('btnClear').addEventListener('click', () => { ui.messages.innerHTML = ''; log('Ekran temizlendi.'); });
+  ui.sendBtn.addEventListener('click', sendMessage);
+  
+  // Enter ile gönder (Shift+Enter alt satır)
+  ui.input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+  });
+
+  // İlk açılış
+  log("Arayüz yüklendi. Mod seçip test edebilirsiniz.");
+</script>
+</body>
+</html>

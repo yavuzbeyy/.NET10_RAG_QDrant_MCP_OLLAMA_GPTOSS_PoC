@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "dgSpecHash": "JazxoYO4Cio=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\yavuz\\OneDrive\\Desktop\\Yüksek Lisans\\2. Yıl\\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\\RAG Projesi\\Backend-MCPServer\\RAG_MCPServer\\RAG_MCPServer\\RAG_MCPServer.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\yavuz\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.1\\microsoft.aspnetcore.openapi.10.0.1.nupkg.sha512",
+    "C:\\Users\\yavuz\\.nuget\\packages\\microsoft.extensions.ai.abstractions\\10.0.0\\microsoft.extensions.ai.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\yavuz\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512",
+    "C:\\Users\\yavuz\\.nuget\\packages\\modelcontextprotocol\\0.5.0-preview.1\\modelcontextprotocol.0.5.0-preview.1.nupkg.sha512",
+    "C:\\Users\\yavuz\\.nuget\\packages\\modelcontextprotocol.aspnetcore\\0.5.0-preview.1\\modelcontextprotocol.aspnetcore.0.5.0-preview.1.nupkg.sha512",
+    "C:\\Users\\yavuz\\.nuget\\packages\\modelcontextprotocol.core\\0.5.0-preview.1\\modelcontextprotocol.core.0.5.0-preview.1.nupkg.sha512",
+    "C:\\Users\\yavuz\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

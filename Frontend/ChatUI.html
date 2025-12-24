@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RAG Chat UI</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a33;
+      --panel2: #0f1730;
+      --text: #e7ecff;
+      --muted: #aeb7da;
+      --accent: #6ea8ff;
+      --danger: #ff6b6b;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 700px at 20% -10%, #1a2b6b 0%, transparent 55%),
+                  radial-gradient(1000px 600px at 110% 20%, #2a145c 0%, transparent 50%),
+                  var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .sidebar header, .chat header {
+      padding: 16px 16px 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .title {
+      font-weight: 650;
+      letter-spacing: .2px;
+      font-size: 15px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sidebar .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    label { font-size: 12px; color: var(--muted); display:block; margin-bottom: 6px; }
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: rgba(110,168,255,.55); }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hint { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    .btnbar { display:flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border);
+      background: rgba(110,168,255,.14);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { background: rgba(110,168,255,.22); }
+    button.secondary { background: rgba(255,255,255,.06); }
+    button.secondary:hover { background: rgba(255,255,255,.10); }
+    button.danger { background: rgba(255,107,107,.14); }
+    button.danger:hover { background: rgba(255,107,107,.22); }
+
+    .chat {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .chat header .status {
+      font-size: 12px;
+      color: var(--muted);
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #8a93b6;
+      box-shadow: 0 0 0 3px rgba(138,147,182,.15);
+    }
+    .dot.ok {
+      background: #63e6be;
+      box-shadow: 0 0 0 3px rgba(99,230,190,.15);
+    }
+    .dot.bad {
+      background: var(--danger);
+      box-shadow: 0 0 0 3px rgba(255,107,107,.15);
+    }
+
+    .messages {
+      padding: 18px;
+      overflow: auto;
+      background: linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.02));
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user {
+      margin-left: auto;
+      background: rgba(110,168,255,.16);
+      border-color: rgba(110,168,255,.30);
+    }
+    .msg.assistant {
+      margin-right: auto;
+      background: rgba(255,255,255,.06);
+    }
+    .meta {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      display:flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid var(--border);
+    }
+
+    .composer {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(0,0,0,.10);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .composer textarea {
+      resize: none;
+      height: 52px;
+      max-height: 160px;
+      overflow: auto;
+    }
+    .send {
+      padding: 12px 14px;
+      min-width: 110px;
+      height: 52px;
+      background: rgba(110,168,255,.22);
+      border-color: rgba(110,168,255,.35);
+    }
+
+    .small {
+      font-size: 12px; color: var(--muted);
+    }
+
+    .codebox {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.20);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #dbe4ff;
+      overflow:auto;
+    }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .msg { max-width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="card sidebar">
+      <header>
+        <div>
+          <div class="title">RAG Chat – Ayarlar</div>
+          <div class="subtitle">Frontend → (Tercihen) .NET Web API → Qdrant/Ollama</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div>
+          <label>Mode</label>
+          <select id="mode">
+            <option value="rag">RAG API (önerilen)</option>
+            <option value="ollama">Ollama (doğrudan – demo)</option>
+          </select>
+          <div class="hint" style="margin-top:8px;">
+            Üretim için “RAG API” kullan. “Ollama” modunda tarayıcıdan direkt localhost’a çağrı atılır; CORS gerekebilir.
+          </div>
+        </div>
+
+        <div>
+          <label>RAG API Base URL</label>
+          <input id="ragBaseUrl" type="url" placeholder="http://localhost:5080" value="http://localhost:5080" />
+          <div class="hint" style="margin-top:8px;">Örn: http://localhost:5080 (Swagger hostun ne ise)</div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Endpoint</label>
+            <input id="ragEndpoint" type="text" value="/api/rag/ask" />
+          </div>
+          <div>
+            <label>TopK</label>
+            <input id="topK" type="text" value="5" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>LLM Model</label>
+            <input id="llmModel" type="text" value="gpt-oss:20b" />
+          </div>
+          <div>
+            <label>Embedding Model</label>
+            <input id="embModel" type="text" value="nomic-embed-text" />
+          </div>
+        </div>
+
+        <div>
+          <label>Ollama Base URL (demo)</label>
+          <input id="ollamaBaseUrl" type="url" value="http://localhost:11434" />
+          <div class="hint" style="margin-top:8px;">Ollama için: /api/chat endpoint’i kullanılır.</div>
+        </div>
+
+        <div class="btnbar">
+          <button class="secondary" id="btnTest">Bağlantı Test</button>
+          <button class="secondary" id="btnExport">Konuşmayı Dışa Aktar</button>
+          <button class="danger" id="btnClear">Temizle</button>
+        </div>
+
+        <div>
+          <div class="small">Son istek/yanıt (debug)</div>
+          <div id="debug" class="codebox">Hazır.</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CHAT -->
+    <main class="card chat">
+      <header>
+        <div>
+          <div class="title">Chat</div>
+          <div class="subtitle">RAG ile kaynaklı cevap üretimi</div>
+        </div>
+        <div class="status">
+          <span id="dot" class="dot"></span>
+          <span id="statusText">Bağlantı test edilmedi</span>
+        </div>
+      </header>
+
+      <section id="messages" class="messages" aria-label="Chat messages">
+        <div class="msg assistant">
+          Merhaba. Mesaj yazıp gönderin. “RAG API” modunda /api/rag/ask endpoint’ine istek atarım.
+          <div class="meta">
+            <span class="pill">assistant</span>
+            <span class="pill">ui</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="composer">
+        <textarea id="input" placeholder="Mesajınızı yazın… (Enter: gönder, Shift+Enter: yeni satır)"></textarea>
+        <button class="send" id="sendBtn">Gönder</button>
+      </section>
+    </main>
+
+  </div>
+
+<script>
+  const el = (id) => document.getElementById(id);
+
+  const modeEl = el("mode");
+  const ragBaseUrlEl = el("ragBaseUrl");
+  const ragEndpointEl = el("ragEndpoint");
+  const topKEl = el("topK");
+  const llmModelEl = el("llmModel");
+  const embModelEl = el("embModel");
+  const ollamaBaseUrlEl = el("ollamaBaseUrl");
+
+  const messagesEl = el("messages");
+  const inputEl = el("input");
+  const sendBtn = el("sendBtn");
+  const btnTest = el("btnTest");
+  const btnClear = el("btnClear");
+  const btnExport = el("btnExport");
+  const debugEl = el("debug");
+  const dotEl = el("dot");
+  const statusTextEl = el("statusText");
+
+  const state = {
+    messages: [
+      { role: "assistant", content: "Merhaba. Mesaj yazıp gönderin. “RAG API” modunda /api/rag/ask endpoint’ine istek atarım." }
+    ]
+  };
+
+  function setStatus(ok, text) {
+    dotEl.classList.remove("ok", "bad");
+    dotEl.classList.add(ok === null ? "" : ok ? "ok" : "bad");
+    statusTextEl.textContent = text;
+  }
+
+  function appendMessage(role, content, meta = {}) {
+    state.messages.push({ role, content, meta });
+
+    const box = document.createElement("div");
+    box.className = `msg ${role === "user" ? "user" : "assistant"}`;
+    box.textContent = content;
+
+    const metaDiv = document.createElement("div");
+    metaDiv.className = "meta";
+    const pillRole = document.createElement("span");
+    pillRole.className = "pill";
+    pillRole.textContent = role;
+    metaDiv.appendChild(pillRole);
+
+    if (meta.model) {
+      const p = document.createElement("span");
+      p.className = "pill";
+      p.textContent = meta.model;
+      metaDiv.appendChild(p);
+    }
+    if (meta.latencyMs != null) {
+      const p = document.createElement("span");
+      p.className = "pill";
+      p.textContent = `${meta.latencyMs}ms`;
+      metaDiv.appendChild(p);
+    }
+    if (meta.sources && Array.isArray(meta.sources) && meta.sources.length) {
+      const p = document.createElement("span");
+      p.className = "pill";
+      p.textContent = `sources:${meta.sources.length}`;
+      metaDiv.appendChild(p);
+    }
+
+    box.appendChild(metaDiv);
+    messagesEl.appendChild(box);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function setDebug(obj) {
+    try {
+      debugEl.textContent = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
+    } catch {
+      debugEl.textContent = String(obj);
+    }
+  }
+
+  function getConfig() {
+    return {
+      mode: modeEl.value,
+      ragBaseUrl: ragBaseUrlEl.value.replace(/\/+$/, ""),
+      ragEndpoint: ragEndpointEl.value.startsWith("/") ? ragEndpointEl.value : "/" + ragEndpointEl.value,
+      topK: parseInt(topKEl.value || "5", 10),
+      llmModel: llmModelEl.value.trim(),
+      embModel: embModelEl.value.trim(),
+      ollamaBaseUrl: ollamaBaseUrlEl.value.replace(/\/+$/, "")
+    };
+  }
+
+  async function testConnection() {
+    const cfg = getConfig();
+    try {
+      if (cfg.mode === "rag") {
+        // basit ping: GET /swagger veya root denemesi. Yoksa da 404 kabul edilebilir; önemli olan erişilebilirlik.
+        const url = cfg.ragBaseUrl + "/";
+        const t0 = performance.now();
+        const resp = await fetch(url, { method: "GET" });
+        const ms = Math.round(performance.now() - t0);
+        setStatus(resp.ok || resp.status === 404, `RAG API erişildi (${resp.status}) · ${ms}ms`);
+        setDebug({ test: "rag", url, status: resp.status, ok: resp.ok, latencyMs: ms });
+      } else {
+        const url = cfg.ollamaBaseUrl + "/api/tags";
+        const t0 = performance.now();
+        const resp = await fetch(url, { method: "GET" });
+        const ms = Math.round(performance.now() - t0);
+        const data = await resp.json().catch(() => ({}));
+        setStatus(resp.ok, resp.ok ? `Ollama OK · ${ms}ms` : `Ollama Hata (${resp.status})`);
+        setDebug({ test: "ollama", url, status: resp.status, latencyMs: ms, data });
+      }
+    } catch (e) {
+      setStatus(false, `Bağlantı hatası: ${e?.message || e}`);
+      setDebug({ error: String(e) });
+    }
+  }
+
+  async function sendMessage() {
+    const text = inputEl.value.trim();
+    if (!text) return;
+
+    const cfg = getConfig();
+    appendMessage("user", text);
+    inputEl.value = "";
+    inputEl.style.height = "52px";
+
+    sendBtn.disabled = true;
+
+    const t0 = performance.now();
+    try {
+      if (cfg.mode === "rag") {
+        // Beklenen .NET API sözleşmesi (biz sonra .NET tarafında bunu sağlayacağız):
+        // POST {question, topK, llmModel, embeddingModel}
+        // RESPONSE: { answer: string, sources?: [{id, score, text, payload...}] }
+        const url = cfg.ragBaseUrl + cfg.ragEndpoint;
+        const reqBody = {
+          question: text,
+          topK: cfg.topK,
+          llmModel: cfg.llmModel,
+          embeddingModel: cfg.embModel
+        };
+
+        setDebug({ request: { url, body: reqBody } });
+
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(reqBody)
+        });
+
+        const ms = Math.round(performance.now() - t0);
+        const data = await resp.json().catch(() => ({}));
+        setDebug({ response: { status: resp.status, body: data } });
+
+        if (!resp.ok) {
+          appendMessage("assistant", `API hata: ${resp.status}\n${JSON.stringify(data, null, 2)}`, { latencyMs: ms });
+          return;
+        }
+
+        const answer = data.answer ?? data.message ?? "(Yanıt boş)";
+        const sources = data.sources ?? data.context ?? [];
+        appendMessage("assistant", answer, { model: cfg.llmModel, latencyMs: ms, sources });
+        setStatus(true, `Son istek OK · ${ms}ms`);
+
+      } else {
+        // Ollama demo: direkt chat
+        const url = cfg.ollamaBaseUrl + "/api/chat";
+        const reqBody = {
+          model: cfg.llmModel || "gpt-oss:20b",
+          messages: [
+            { role: "system", content: "You are a helpful assistant." },
+            { role: "user", content: text }
+          ],
+          temperature: 0.2
+        };
+
+        setDebug({ request: { url, body: reqBody } });
+
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(reqBody)
+        });
+
+        const ms = Math.round(performance.now() - t0);
+        const data = await resp.json().catch(() => ({}));
+        setDebug({ response: { status: resp.status, body: data } });
+
+        if (!resp.ok) {
+          appendMessage("assistant", `Ollama hata: ${resp.status}\n${JSON.stringify(data, null, 2)}`, { latencyMs: ms });
+          return;
+        }
+
+        const answer = data?.message?.content ?? "(Yanıt boş)";
+        appendMessage("assistant", answer, { model: reqBody.model, latencyMs: ms });
+        setStatus(true, `Son istek OK · ${ms}ms`);
+      }
+    } catch (e) {
+      const ms = Math.round(performance.now() - t0);
+      appendMessage("assistant", `İstek hatası: ${e?.message || e}`, { latencyMs: ms });
+      setStatus(false, `Hata: ${e?.message || e}`);
+      setDebug({ error: String(e) });
+    } finally {
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  }
+
+  function exportConversation() {
+    const data = {
+      exportedAt: new Date().toISOString(),
+      config: getConfig(),
+      messages: state.messages
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "rag-chat-export.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function clearChat() {
+    state.messages = [];
+    messagesEl.innerHTML = "";
+    appendMessage("assistant", "Temizlendi. Yeni mesaj yazabilirsiniz.", { model: "ui" });
+  }
+
+  // UX: textarea auto-grow
+  inputEl.addEventListener("input", () => {
+    inputEl.style.height = "52px";
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 160) + "px";
+  });
+
+  // Enter to send (Shift+Enter newline)
+  inputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  sendBtn.addEventListener("click", sendMessage);
+  btnTest.addEventListener("click", testConnection);
+  btnClear.addEventListener("click", clearChat);
+  btnExport.addEventListener("click", exportConversation);
+
+  // initial
+  setStatus(null, "Bağlantı test edilmedi");
+</script>
+</body>
+</html>

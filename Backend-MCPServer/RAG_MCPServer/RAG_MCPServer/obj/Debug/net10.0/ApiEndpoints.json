@@ -1,0 +1,60 @@
+[
+  {
+    "ContainingType": "RAG_MCPServer.Controllers.ChatController",
+    "Method": "Ask",
+    "RelativePath": "api/chat/ask",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "RAG_MCPServer.Dtos.AskRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RAG_MCPServer.Controllers.ChatController",
+    "Method": "DirectChat",
+    "RelativePath": "api/chat/direct",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "RAG_MCPServer.Dtos.DirectChatRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RAG_MCPServer.Controllers.McpController",
+    "Method": "Health",
+    "RelativePath": "mcp/health",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RAG_MCPServer.Controllers.McpController",
+    "Method": "Query",
+    "RelativePath": "mcp/query",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "RAG_MCPServer.Dtos.AskRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

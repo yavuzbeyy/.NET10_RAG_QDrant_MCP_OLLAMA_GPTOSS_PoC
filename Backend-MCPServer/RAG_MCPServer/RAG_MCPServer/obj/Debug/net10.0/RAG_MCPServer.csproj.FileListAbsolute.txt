@@ -1,0 +1,78 @@
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\appsettings.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.staticwebassets.endpoints.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.exe
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.deps.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.runtimeconfig.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.pdb
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\Microsoft.OpenApi.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\Newtonsoft.Json.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.csproj.AssemblyReference.cache
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.AssemblyInfoInputs.cache
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.AssemblyInfo.cs
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.csproj.CoreCompileInputs.cache
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\scopedcss\bundle\RAG_MCPServer.styles.css
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPS.A8EB9342.Up2Date
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\refint\RAG_MCPServer.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.pdb
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.genruntimeconfig.cache
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\ref\RAG_MCPServer.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\Microsoft.Extensions.AI.Abstractions.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\ModelContextProtocol.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\ModelContextProtocol.AspNetCore.dll
+C:\Users\yavuz\source\repos\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\ModelContextProtocol.Core.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\appsettings.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.staticwebassets.endpoints.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.exe
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.deps.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.runtimeconfig.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\RAG_MCPServer.pdb
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\Microsoft.Extensions.AI.Abstractions.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\Microsoft.OpenApi.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\ModelContextProtocol.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\ModelContextProtocol.AspNetCore.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\ModelContextProtocol.Core.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\bin\Debug\net10.0\Newtonsoft.Json.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.csproj.AssemblyReference.cache
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.AssemblyInfoInputs.cache
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.AssemblyInfo.cs
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.csproj.CoreCompileInputs.cache
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\scopedcss\bundle\RAG_MCPServer.styles.css
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPS.A8EB9342.Up2Date
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\refint\RAG_MCPServer.dll
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.pdb
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\RAG_MCPServer.genruntimeconfig.cache
+C:\Users\yavuz\OneDrive\Desktop\Yüksek Lisans\2. Yıl\BİLGİSAYAR UYGULAMALARI İLERİ PROJE YÖNETİMİ\RAG Projesi\Backend-MCPServer\RAG_MCPServer\RAG_MCPServer\obj\Debug\net10.0\ref\RAG_MCPServer.dll
